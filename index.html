@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SurpriseNest – Gift Delivery Nepal</title>
+    <meta name="keywords" content="Gift delivery in Butwal, Birthday gift online Nepal, Surprise gift delivery, Anniversary gift Nepal">
+    <meta name="description" content="Online gift delivery in Nepal with customization options, same day delivery, and online payment.">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff5f8;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #ff4e88;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background: #ff6fa3;
+            text-align: center;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        label {
+            display: block;
+            margin: 5px 0;
+        }
+        select, button {
+            padding: 8px;
+            margin-top: 8px;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #ff4e88;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff2c67;
+        }
+        .cart {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px;
+        }
+        footer {
+            background: #ff4e88;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎁 SurpriseNest</h1>
+    <p>Best Gift Delivery in Nepal — Customized & Same Day Delivery</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#cartSection">Cart</a>
+</nav>
+
+<section id="shop" class="products">
+
+    <!-- Cake -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Birthday Cake">
+        <h3>🎂 Birthday Cake</h3>
+        <p>Base Price: NPR 1,500</p>
+        <label>Choose Flavor:</label>
+        <select id="cakeFlavor">
+            <option value="Chocolate">Chocolate (+0)</option>
+            <option value="Vanilla">Vanilla (+0)</option>
+            <option value="Red Velvet">Red Velvet (+200)</option>
+            <option value="Black Forest">Black Forest (+300)</option>
+        </select>
+        <button onclick="addCake()">Add to Cart</button>
+    </div>
+
+    <!-- Flowers -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1526045612212-70caf35c14df" alt="Flowers">
+        <h3>💐 Flowers Bouquet</h3>
+        <p>Base Price: NPR 1,000</p>
+        <label>Choose Type:</label>
+        <select id="flowerType">
+            <option value="Natural">Natural (+0)</option>
+            <option value="Artificial">Artificial (-200)</option>
+        </select>
+        <button onclick="addFlowers()">Add to Cart</button>
+    </div>
+
+    <!-- Chocolate Box -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52" alt="Chocolate Box">
+        <h3>🍫 Chocolate Box</h3>
+        <p>Price: NPR 800</p>
+        <button onclick="addSimple('Chocolate Box',800)">Add to Cart</button>
+    </div>
+
+    <!-- Gift Hamper -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f" alt="Gift Hamper">
+        <h3>🎁 Gift Hamper</h3>
+        <p>Price: NPR 2,000</p>
+        <button onclick="addSimple('Gift Hamper',2000)">Add to Cart</button>
+    </div>
+
+    <!-- Customized Mug -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcf93a" alt="Customized Mug">
+        <h3>☕ Customized Mug</h3>
+        <p>Price: NPR 700</p>
+        <button onclick="addSimple('Customized Mug',700)">Add to Cart</button>
+    </div>
+
+    <!-- Personalized Keychain -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1616628182506-0e3f07bba468" alt="Keychain">
+        <h3>🔑 Personalized Keychain</h3>
+        <p>Price: NPR 400</p>
+        <button onclick="addSimple('Personalized Keychain',400)">Add to Cart</button>
+    </div>
+
+    <!-- Photo Frame -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92" alt="Photo Frame">
+        <h3>🖼️ Photo Frame</h3>
+        <p>Price: NPR 900</p>
+        <button onclick="addSimple('Photo Frame',900)">Add to Cart</button>
+    </div>
+
+    <!-- Scented Candle -->
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1602874801007-46baf8fbb20d" alt="Scented Candle">
+        <h3>🕯️ Scented Candle</h3>
+        <p>Price: NPR 800</p>
+        <button onclick="addSimple('Scented Candle',800)">Add to Cart</button>
+    </div>
+
+</section>
+
+<section id="cartSection" class="cart">
+    <h2>🛒 Your Cart</h2>
+    <ul id="cartList"></ul>
+    <h3>Total: ₨ <span id="totalPrice">0</span></h3>
+
+    <h3>Custom Message</h3>
+    <textarea id="customMsg" placeholder="Write your message..." rows="3" style="width:100%;"></textarea><br><br>
+
+    <label><input type="checkbox" id="sameDay"> Same Day Delivery (+NPR 300)</label><br><br>
+
+    <label>Payment Method:
+        <select id="paymentMethod">
+            <option>eSewa</option>
+            <option>Cash on Delivery (COD)</option>
+        </select>
+    </label><br><br>
+
+    <button onclick="checkout()">Checkout</button>
+</section>
+
+<footer>
+    <p>© 2026 SurpriseNest | Gift Delivery in Nepal | Anniversary & Birthday Gifts</p>
+</footer>
+
+<script>
+    let cart = [];
+    let total = 0;
+
+    function addCake() {
+        let flavor = document.getElementById("cakeFlavor").value;
+        let price = 1500;
+        if (flavor === "Red Velvet") price += 200;
+        if (flavor === "Black Forest") price += 300;
+        cart.push(Cake (${flavor}) - NPR ${price});
+        total += price;
+        updateCart();
+    }
+
+    function addFlowers() {
+        let type = document.getElementById("flowerType").value;
+        let price = (type === "Natural") ? 1000 : 800;
+        cart.push(Flowers (${type}) - NPR ${price});
+        total += price;
+        updateCart();
+    }
+
+    function addSimple(name, price) {
+        cart.push(${name} - NPR ${price});
+        total += price;
+        updateCart();
+    }
+
+    function updateCart() {
+        let list = document.getElementById("cartList");
+        list.innerHTML = "";
+        cart.forEach(item => {
+            let li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        });
+        document.getElementById("totalPrice").textContent = total;
+    }
+
+    function checkout() {
+        if (document.getElementById("sameDay").checked) total += 300;
+        let payment = document.getElementById("paymentMethod").value;
+        alert("Order placed!\nTotal: NPR " + total + "\nPayment: " + payment + "\nMessage: " + document.getElementById("customMsg").value);
+        cart = [];
+        total = 0;
+        updateCart();
+    }
+</script>
+
+</body>
+</html>
